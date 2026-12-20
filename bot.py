@@ -1,7 +1,11 @@
 import os, json
 from pathlib import Path
 import telebot
+from flask import Flask, request
 from telebot import types
+
+from dotenv import load_dotenv
+load_dotenv()
 
 TOKEN = os.getenv('BOT_TOKEN', '').strip()
 if not TOKEN:
@@ -138,5 +142,15 @@ def checkout_steps(m):
             bot.send_message(m.chat.id,'Не удалось найти продавца. Напиши @mranonim777 для оформления заказа.',reply_markup=home_kb())
         CARTS[m.chat.id]={}; SESSIONS.pop(m.chat.id,None)
 
-print('MODERN SWAP запущен!')
-bot.infinity_polling(skip_pending=True)
+
+app = Flask(__name__)
+
+@app.route("/")
+def home():
+    return "MODERN SWAP BOT IS RUNNING!"
+
+import threading
+threading.Thread(
+    target=lambda: bot.infinity_polling(skip_pending=True),
+    daemon=True
+).start()
