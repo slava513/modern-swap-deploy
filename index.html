@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modern Swap — Online Store</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#080808;color:#fff;font-family:Arial,sans-serif}
+header{padding:25px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #252525}
+.logo{font-size:27px;font-weight:900;letter-spacing:2px}
+.logo span{color:#888}
+header a{color:white;text-decoration:none}
+.hero{padding:75px 6%;background:linear-gradient(120deg,#171717,#080808)}
+.hero p{color:#999;margin-bottom:15px;letter-spacing:3px}
+.hero h1{font-size:clamp(42px,8vw,85px);line-height:1.05;margin-bottom:20px}
+.hero h1 span{color:#777}
+.hero .sub{color:#aaa;letter-spacing:0;font-size:16px}
+.section{padding:45px 6%}
+.section h2{font-size:32px;margin-bottom:10px}
+.section .desc{color:#888;margin-bottom:30px}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px}
+.card{background:#141414;border:1px solid #292929;cursor:pointer;transition:.2s}
+.card:hover{transform:translateY(-5px);border-color:#777}
+.card img{width:100%;height:260px;object-fit:cover;background:#222}
+.info{padding:17px}
+.info h3{font-size:18px;margin-bottom:12px}
+.price{color:#aaa;margin-bottom:15px}
+.btn{display:block;text-align:center;padding:13px;background:#fff;color:#000;text-decoration:none;font-weight:bold}
+.about{padding:50px 6%;background:#141414}
+.about h2{font-size:30px;margin-bottom:15px}
+.about p{color:#aaa;line-height:1.8}
+footer{text-align:center;padding:35px;color:#777;border-top:1px solid #252525}
+.modal{display:none;position:fixed;inset:0;background:#000e;z-index:5;overflow:auto;padding:25px}
+.modal-content{max-width:500px;margin:40px auto;background:#171717;padding:20px;border:1px solid #444}
+.modal img{width:100%;max-height:350px;object-fit:contain}
+.modal h2{margin:20px 0}
+.close{float:right;font-size:28px;cursor:pointer}
+.modal p{color:#aaa;line-height:1.6;margin-bottom:20px}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">MODERN <span>SWAP.</span></div>
+<a href="https://t.me/mranonim777">CONTACT ↗</a>
+</header>
+
+<section class="hero">
+<p>MODERN SWAP / ONLINE STORE</p>
+<h1>YOUR STYLE.<br><span>YOUR CHOICE.</span></h1>
+<div class="sub">Одежда, обувь и аксессуары. Найди свой стиль.</div>
+</section>
+
+<section class="section">
+<h2>CATALOG</h2>
+<div class="desc">Наша актуальная коллекция</div>
+<div class="products" id="products"></div>
+</section>
+
+<section class="about">
+<h2>ABOUT MODERN SWAP</h2>
+<p>Modern Swap — магазин стильной одежды, обуви и аксессуаров. Мы выбираем интересные вещи для тех, кто ценит свой стиль. Заказывай понравившийся товар через Telegram.</p>
+</section>
+
+<footer>
+MODERN SWAP © 2026<br><br>
+ONLINE STORE · ALL RIGHTS RESERVED
+</footer>
+
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()">
+<div class="modal-content">
+<span class="close" onclick="closeModal()">×</span>
+<img id="modalImg">
+<h2 id="modalName"></h2>
+<p id="modalPrice"></p>
+<p id="modalDesc"></p>
+<a class="btn" id="orderBtn" target="_blank">ORDER IN TELEGRAM ↗</a>
+</div>
+</div>
+
+<script>
+const items=[
+{
+name:"Adidas Sneakers",
+price:"4 090 ₽",
+images:["images/adidas_black_1.jpg","images/adidas_black_2.jpg"],
+desc:"Стильные кроссовки Adidas. Подробности и наличие уточняйте."
+},
+{
+name:"Adidas Burgundy",
+price:"Уточняйте",
+images:["images/adidas_burgundy_1.jpg","images/adidas_burgundy_2.jpg"],
+desc:"Кроссовки в бордовом цвете. Уточняйте размер и наличие."
+},
+{
+name:"Black Distressed Jeans",
+price:"Уточняйте",
+images:["images/jeans_black_distressed_1.jpg","images/jeans_black_distressed_2.jpg"],
+desc:"Чёрные джинсы с эффектом distressed."
+},
+{
+name:"Blue Jeans",
+price:"Уточняйте",
+images:["images/jeans_blue_1.jpg","images/jeans_blue_2.jpg"],
+desc:"Джинсы синего цвета. Уточняйте наличие."
+},
+{
+name:"Faded Jeans",
+price:"Уточняйте",
+images:["images/jeans_faded_1.jpg","images/jeans_faded_2.jpg"],
+desc:"Джинсы с эффектом выцветания."
+},
+{
+name:"Levi's Jeans",
+price:"Уточняйте",
+images:["images/levis_back.jpg"],
+desc:"Джинсы Levi's. Подробности в Telegram."
+},
+{
+name:"Northland Jacket",
+price:"Уточняйте",
+images:["images/northland_jacket.jpg"],
+desc:"Куртка Northland. Уточняйте размер и состояние."
+}
+];
+
+const container=document.getElementById("products");
+
+items.forEach((item,i)=>{
+const card=document.createElement("div");
+card.className="card";
+card.innerHTML=`
+<img src="${item.images[0]}" alt="${item.name}">
+<div class="info">
+<h3>${item.name}</h3>
+<div class="price">${item.price}</div>
+<div class="btn">VIEW PRODUCT ↗</div>
+</div>`;
+card.onclick=()=>openModal(i);
+container.appendChild(card);
+});
+
+function openModal(i){
+const p=items[i];
+document.getElementById("modalImg").src=p.images[0];
+document.getElementById("modalName").textContent=p.name;
+document.getElementById("modalPrice").textContent=p.price;
+document.getElementById("modalDesc").textContent=p.desc;
+document.getElementById("orderBtn").href=
+"https://t.me/mranonim777?text="+encodeURIComponent("Здравствуйте! Хочу заказать: "+p.name);
+document.getElementById("modal").style.display="block";
+}
+function closeModal(){
+document.getElementById("modal").style.display="none";
+}
+</script>
+</body>
+</html>
+
